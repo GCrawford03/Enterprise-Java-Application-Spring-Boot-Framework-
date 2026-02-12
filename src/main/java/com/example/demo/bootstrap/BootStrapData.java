@@ -1,8 +1,10 @@
 package com.example.demo.bootstrap;
 
+import com.example.demo.domain.InhousePart;
 import com.example.demo.domain.OutsourcedPart;
 import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
+import com.example.demo.repositories.InhousePartRepository;
 import com.example.demo.repositories.OutsourcedPartRepository;
 import com.example.demo.repositories.PartRepository;
 import com.example.demo.repositories.ProductRepository;
@@ -28,44 +30,69 @@ public class BootStrapData implements CommandLineRunner {
     private final PartRepository partRepository;
     private final ProductRepository productRepository;
 
-    private final OutsourcedPartRepository outsourcedPartRepository;
 
-    public BootStrapData(PartRepository partRepository, ProductRepository productRepository, OutsourcedPartRepository outsourcedPartRepository) {
+    public BootStrapData(PartRepository partRepository, ProductRepository productRepository, OutsourcedPartRepository outsourcedPartRepository, InhousePartRepository inhousePartRepository) {
         this.partRepository = partRepository;
         this.productRepository = productRepository;
-        this.outsourcedPartRepository=outsourcedPartRepository;
     }
 
     @Override
     public void run(String... args) throws Exception {
 
-       /*
-        OutsourcedPart o= new OutsourcedPart();
-        o.setCompanyName("Western Governors University");
-        o.setName("out test");
-        o.setInv(5);
-        o.setPrice(20.0);
-        o.setId(100L);
-        outsourcedPartRepository.save(o);
-        OutsourcedPart thePart=null;
-        List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
-        for(OutsourcedPart part:outsourcedParts){
-            if(part.getName().equals("out test"))thePart=part;
+        if(partRepository.count() == 0) {
+
+            OutsourcedPart op1 = new OutsourcedPart();
+            op1.setCompanyName("Dragon Glass Works");
+            op1.setName("Empty Glass Bottle");
+            op1.setInv(10);
+            op1.setPrice(20.0);
+            op1.setId(105);
+            partRepository.save(op1);
+
+            OutsourcedPart op2 = new OutsourcedPart();
+            op2.setCompanyName("Herbs by Herb");
+            op2.setName("Calendula");
+            op2.setInv(10);
+            op2.setPrice(5.0);
+            op2.setId(200);
+            partRepository.save(op2);
+
+            OutsourcedPart op3 = new OutsourcedPart();
+            op3.setCompanyName("Herbs by Herb");
+            op3.setName("Fireblossom");
+            op3.setInv(10);
+            op3.setPrice(7.0);
+            op3.setId(225);
+            partRepository.save(op3);
+
+            InhousePart ih1 = new InhousePart();
+            ih1.setName("Snowberries");
+            ih1.setInv(10);
+            ih1.setPrice(3.0);
+            ih1.setId(55);
+            partRepository.save(ih1);
+
+            InhousePart ih2 = new InhousePart();
+            ih2.setName("Poison Thistle");
+            ih2.setInv(10);
+            ih2.setPrice(3.0);
+            ih2.setId(70);
+            partRepository.save(ih2);
         }
 
-        System.out.println(thePart.getCompanyName());
-        */
-        List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
-        for(OutsourcedPart part:outsourcedParts){
-            System.out.println(part.getName()+" "+part.getCompanyName());
+        if(productRepository.count() == 0) {
+            Product healthPotion = new Product("Healing Potion", 100.0, 1);
+            Product fireResPotion = new Product("Fire Resistance Potion", 130.0, 7);
+            Product iceResPotion = new Product("Ice Resistance Potion", 150.0, 8);
+            Product poisonResPotion = new Product("Poison Resistance Potion", 120.0, 6);
+            Product luckPotion = new Product("Luck Potion", 200.0, 5);
+            productRepository.save(healthPotion);
+            productRepository.save(fireResPotion);
+            productRepository.save(iceResPotion);
+            productRepository.save(poisonResPotion);
+            productRepository.save(luckPotion);
         }
 
-        /*
-        Product bicycle= new Product("bicycle",100.0,15);
-        Product unicycle= new Product("unicycle",100.0,15);
-        productRepository.save(bicycle);
-        productRepository.save(unicycle);
-        */
 
         System.out.println("Started in Bootstrap");
         System.out.println("Number of Products"+productRepository.count());
