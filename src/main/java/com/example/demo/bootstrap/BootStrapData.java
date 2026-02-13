@@ -31,7 +31,7 @@ public class BootStrapData implements CommandLineRunner {
     private final ProductRepository productRepository;
 
 
-    public BootStrapData(PartRepository partRepository, ProductRepository productRepository, OutsourcedPartRepository outsourcedPartRepository, InhousePartRepository inhousePartRepository) {
+    public BootStrapData(PartRepository partRepository, ProductRepository productRepository) {
         this.partRepository = partRepository;
         this.productRepository = productRepository;
     }

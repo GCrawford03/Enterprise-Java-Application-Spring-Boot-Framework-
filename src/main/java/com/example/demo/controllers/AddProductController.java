@@ -173,4 +173,21 @@ public class AddProductController {
         theModel.addAttribute("availparts",availParts);
         return "productForm";
     }
+
+    @GetMapping("/buyProductNow")
+    public String buyProductNow(@RequestParam("productID") int theId, Model theModel) {
+        ProductService productService = context.getBean(ProductServiceImpl.class);
+        Product product=productService.findById(theId);
+        int inv = product.getInv();
+
+        if(inv == 0) {
+            return "Failure";
+        } else {
+            int updatedProduct = product.getInv() - 1;
+            product.setInv(updatedProduct);
+            productService.save(product);
+            return "Success";
+        }
+    }
 }
+
