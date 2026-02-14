@@ -1,7 +1,6 @@
 package com.example.demo.domain;
 
 import com.example.demo.validators.ValidDeletePart;
-import com.example.demo.validators.ValidEnufParts;
 import com.example.demo.validators.ValidInventoryParts;
 
 import javax.persistence.*;
