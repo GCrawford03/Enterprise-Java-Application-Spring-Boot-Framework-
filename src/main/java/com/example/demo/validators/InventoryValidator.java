@@ -22,7 +22,7 @@ public class InventoryValidator implements ConstraintValidator<ValidInventoryPar
     public static  ApplicationContext myContext;
     @Override
     public void initialize(ValidInventoryParts constraintAnnotation) {
-        //ConstraintValidator.super.initialize(constraintAnnotation);
+        ConstraintValidator.super.initialize(constraintAnnotation);
     }
 
     @Override
