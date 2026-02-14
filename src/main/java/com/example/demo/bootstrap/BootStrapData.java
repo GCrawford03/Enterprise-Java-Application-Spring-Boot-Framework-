@@ -44,44 +44,54 @@ public class BootStrapData implements CommandLineRunner {
             OutsourcedPart op1 = new OutsourcedPart();
             op1.setCompanyName("Dragon Glass Works");
             op1.setName("Empty Glass Bottle");
-            op1.setInv(10);
+            op1.setInv(20);
             op1.setPrice(20.0);
             op1.setId(105);
+            op1.setMinInv(1);
+            op1.setMaxInv(25);
             partRepository.save(op1);
 
             OutsourcedPart op2 = new OutsourcedPart();
             op2.setCompanyName("Herbs by Herb");
             op2.setName("Calendula");
-            op2.setInv(10);
+            op2.setInv(9);
             op2.setPrice(5.0);
             op2.setId(200);
+            op2.setMinInv(1);
+            op2.setMaxInv(25);
             partRepository.save(op2);
 
             OutsourcedPart op3 = new OutsourcedPart();
             op3.setCompanyName("Herbs by Herb");
             op3.setName("Fireblossom");
-            op3.setInv(10);
+            op3.setInv(8);
             op3.setPrice(7.0);
             op3.setId(225);
+            op3.setMinInv(1);
+            op3.setMaxInv(25);
             partRepository.save(op3);
 
             InhousePart ih1 = new InhousePart();
             ih1.setName("Snowberries");
-            ih1.setInv(10);
+            ih1.setInv(7);
             ih1.setPrice(3.0);
             ih1.setId(55);
+            ih1.setMinInv(1);
+            ih1.setMaxInv(25);
             partRepository.save(ih1);
 
             InhousePart ih2 = new InhousePart();
             ih2.setName("Poison Thistle");
-            ih2.setInv(10);
+            ih2.setInv(15);
             ih2.setPrice(3.0);
             ih2.setId(70);
+            ih2.setMinInv(1);
+            ih2.setMaxInv(25);
             partRepository.save(ih2);
         }
 
         if(productRepository.count() == 0) {
-            Product healthPotion = new Product("Healing Potion", 100.0, 1);
+            Product healthPotion = new Product("Healing Potion", 100.0, 5);
             Product fireResPotion = new Product("Fire Resistance Potion", 130.0, 7);
             Product iceResPotion = new Product("Ice Resistance Potion", 150.0, 8);
             Product poisonResPotion = new Product("Poison Resistance Potion", 120.0, 6);
