@@ -128,6 +128,42 @@ class PartTest {
     }
 
     @Test
+    void getMinimum() {
+        int minimum = 5;
+        partIn.setMinInv(minimum);
+        assertEquals(minimum, partIn.getMinInv(), "Failed to get correct minimum for Inhouse Part.");
+        partOut.setMinInv(minimum);
+        assertEquals(minimum, partOut.getMinInv(), "Failed to get correct minimum for OutSourced Part.");
+    }
+
+    @Test
+    void setMinimum() {
+        int newMinimum = 5;
+        partIn.setMinInv(newMinimum);
+        assertEquals(newMinimum, partIn.getMinInv(), "Minimum for Inhouse Part not set.");
+        partOut.setMinInv(newMinimum);
+        assertEquals(newMinimum, partOut.getMinInv(), "Minimum for OutSourced Part not set.");
+    }
+
+    @Test
+    void getMaximum() {
+        int maximum = 5;
+        partIn.setMaxInv(maximum);
+        assertEquals(maximum, partIn.getMaxInv(), "Failed to get correct maximum for Inhouse Part.");
+        partOut.setMaxInv(maximum);
+        assertEquals(maximum, partOut.getMaxInv(), "Failed to get correct maximum for OutSourced Part.");
+    }
+
+    @Test
+    void setMaximum() {
+        int newMaximum = 5;
+        partIn.setMaxInv(newMaximum);
+        assertEquals(newMaximum, partIn.getMaxInv(), "Maximum for Inhouse Part not set.");
+        partOut.setMaxInv(newMaximum);
+        assertEquals(newMaximum, partOut.getMaxInv(), "Maximum for OutSourced Part not set.");
+    }
+
+    @Test
     void testToString() {
         String name="test inhouse part";
         partIn.setName(name);
