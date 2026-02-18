@@ -57,9 +57,14 @@ H. EnufPartsValidator.java updated
 
 I. DemoApplicationTests.java
 - lines 5-63 created to unit tests.
+- Lines 129 - 164 - added 4 tests to test Maximum and minimum fields.
 
 
 J. Remove the class files for any unused validators in order to clean your code.
+removed unused validator classes.
+removed - DeletePartValidator.java
+removed - ValidDeletePart.java
+
   parent 017c4915
   Branches
   working_branch
